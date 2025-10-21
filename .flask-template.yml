@@ -16,6 +16,9 @@ test_app:
 deploy_app:
   stage: deploy
   script:
-    - bash deploy.sh  # Replace with your actual deploy logic
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST "bash $DEPLOY_PATH/deploy.sh"
   only:
     - master
